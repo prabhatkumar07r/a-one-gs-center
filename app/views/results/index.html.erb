@@ -1,0 +1,217 @@
+<style>
+  .result-portal-page {
+  min-height: calc(100vh - 80px);
+  padding: 95px 12px 15px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(135deg, #f7efff, #f4f5ff, #ffffff);
+}
+
+  .result-portal-card {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 32px rgba(65, 30, 100, 0.13);
+  }
+
+  .result-portal-top {
+    padding: 17px 15px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #8009e2, #4d16a5);
+  }
+
+  .result-portal-logo {
+    width: 53px;
+    height: 53px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    margin-bottom: 7px;
+  }
+
+  .result-portal-top h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .result-portal-body {
+    padding: 19px 24px;
+  }
+
+  .result-field-label {
+    font-weight: 700;
+    color: #34204c;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .result-input {
+    min-height: 44px;
+    border-radius: 9px;
+    border: 1px solid #ded4eb;
+    font-size: 15px;
+    padding: 9px 12px;
+  }
+
+  .result-input:focus {
+    border-color: #8009e2;
+    box-shadow: 0 0 0 3px rgba(128, 9, 226, 0.12);
+  }
+
+  .result-captcha {
+    background: #f7f0ff;
+    border: 1px dashed #a66ae0;
+    border-radius: 9px;
+    padding: 10px;
+    color: #5c258d;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .result-submit-btn {
+    min-height: 46px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #8009e2, #5414ad);
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .result-submit-btn:hover {
+    color: white;
+    box-shadow: 0 6px 15px rgba(128, 9, 226, 0.25);
+  }
+
+  .result-portal-footer {
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    margin-top: 13px;
+  }
+
+  @media (max-width: 576px) {
+    .result-portal-page {
+      min-height: calc(100vh - 70px);
+      padding: 85px 10px 15px;
+    }
+
+    .result-portal-body {
+      padding: 17px 16px;
+    }
+
+    .result-portal-top {
+      padding: 15px 12px;
+    }
+
+    .result-portal-top h2 {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-height: 650px) {
+    .result-portal-page {
+      align-items: flex-start;
+      padding-top: 12px;
+    }
+  }
+</style>
+
+<div class="result-portal-page">
+  <div class="container">
+
+    <div class="result-portal-card card">
+
+      <div class="result-portal-top">
+        <%= image_tag "logo.jpeg",
+            class: "result-portal-logo",
+            alt: "A One GS Center Logo" %>
+
+        <h2>A ONE GS CENTER</h2>
+
+        <div class="fw-semibold">
+          STUDENT RESULT PORTAL
+        </div>
+
+        <p class="mb-0 mt-1 opacity-75 small">
+          Your Preparation. Our Guidance. Your Success.
+        </p>
+      </div>
+
+      <div class="result-portal-body">
+
+        <div class="text-center mb-3">
+          <h4 class="fw-bold mb-1">Check Your Result</h4>
+          <p class="text-muted small mb-0">
+            अपना परीक्षा परिणाम देखने के लिए Roll Number दर्ज करें।
+          </p>
+        </div>
+
+        <% if flash[:alert].present? %>
+          <div class="alert alert-danger rounded-3 py-2 small">
+            <%= flash[:alert] %>
+          </div>
+        <% end %>
+
+        <%= form_with url: search_result_path,
+            method: :post,
+            data: { turbo: false } do |f| %>
+
+          <div class="mb-3">
+            <%= f.label :roll_number,
+                "Student Roll Number",
+                class: "form-label result-field-label" %>
+
+            <%= f.text_field :roll_number,
+                class: "form-control result-input",
+                placeholder: "Enter Your Roll Number",
+                required: true,
+                autocomplete: "off" %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :captcha_answer,
+                "Security Verification",
+                class: "form-label result-field-label" %>
+
+            <div class="result-captcha">
+              <i class="bi bi-shield-lock-fill"></i>
+              <strong> Solve: <%= @captcha_question %> = ?</strong>
+            </div>
+
+            <%= f.number_field :captcha_answer,
+                class: "form-control result-input",
+                placeholder: "Enter CAPTCHA Answer",
+                required: true,
+                autocomplete: "off" %>
+          </div>
+
+          <div class="d-grid">
+            <%= f.submit "Check My Result",
+                class: "btn result-submit-btn" %>
+          </div>
+
+        <% end %>
+
+        <div class="result-portal-footer">
+          <i class="bi bi-shield-check"></i>
+          Secure Student Result Verification
+        </div>
+
+      </div>
+    </div>
+
+    <div class="result-portal-footer">
+      © <%= Date.current.year %> A ONE GS CENTER. All Rights Reserved.
+    </div>
+
+  </div>
+</div>

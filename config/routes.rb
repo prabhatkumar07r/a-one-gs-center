@@ -10,6 +10,20 @@ Rails.application.routes.draw do
       to: "sample#homepage"
 
 
+   # PUBLIC RESULT PORTAL
+  get "/result",
+      to: "results#index",
+      as: :public_results
+
+  post "/result/search",
+       to: "results#search",
+       as: :search_result
+
+  get "/result/:id/download",
+      to: "results#download",
+      as: :download_result
+
+
   resources :test_series,
             only: [:index, :show] do
 
@@ -129,7 +143,13 @@ resources :banners do
     patch :toggle_status
   end
 end
-
+ # RESULT MANAGEMENT
+  resources :results do
+    member do
+      patch :publish
+      patch :unpublish
+    end
+  end
 
     resources :support_requests,
               only: [:index, :show, :update] do

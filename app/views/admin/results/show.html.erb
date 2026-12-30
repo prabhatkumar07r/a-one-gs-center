@@ -1,0 +1,82 @@
+<div class="container-fluid">
+
+  <div class="d-flex justify-content-between mb-4">
+    <h3>Student Result Details</h3>
+
+    <div>
+      <%= link_to "Edit", edit_admin_result_path(@result),
+                  class: "btn btn-primary" %>
+
+      <%= link_to "Back", admin_results_path,
+                  class: "btn btn-secondary" %>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+
+      <h5><%= @result.student_name %></h5>
+
+      <p>Roll Number: <%= @result.roll_number %></p>
+      <p>Father Name: <%= @result.father_name %></p>
+      <p>Exam: <%= @result.exam_name %></p>
+      <p>Year: <%= @result.exam_year %></p>
+      <p>Total Marks: <%= @result.total_marks %></p>
+      <p>Obtained Marks: <%= @result.obtained_marks %></p>
+      <p>Percentage: <%= @result.percentage %>%</p>
+      <p>Grade: <%= @result.grade %></p>
+      <p>Rank: <%= @result.rank %></p>
+
+      <p>
+        Status:
+        <%= @result.published? ? "Published" : "Unpublished" %>
+      </p>
+
+      <% if @result.published? %>
+        <%= button_to "Unpublish",
+              unpublish_admin_result_path(@result),
+              method: :patch,
+              class: "btn btn-warning" %>
+      <% else %>
+        <%= button_to "Publish",
+              publish_admin_result_path(@result),
+              method: :patch,
+              class: "btn btn-success" %>
+      <% end %>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h5>Subject-wise Marks</h5>
+    </div>
+
+    <div class="card-body table-responsive">
+
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Full Marks</th>
+            <th>Pass Marks</th>
+            <th>Obtained Marks</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @result.exam_result_subjects.each do |subject| %>
+            <tr>
+              <td><%= subject.subject_name %></td>
+              <td><%= subject.full_marks %></td>
+              <td><%= subject.pass_marks %></td>
+              <td><%= subject.obtained_marks %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+</div>

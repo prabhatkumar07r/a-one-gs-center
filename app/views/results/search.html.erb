@@ -1,0 +1,522 @@
+
+<style>
+  .marksheet-page {
+    padding: 135px 12px 50px;
+    background: #f1f3f8;
+    min-height: 85vh;
+  }
+
+  .marksheet {
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    border: 2px solid #263f80;
+    padding: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.10);
+    color: #202b40;
+  }
+
+  .marksheet-header {
+    text-align: center;
+    border-bottom: 5px solid #263f80;
+    padding: 8px 5px 17px;
+    margin-bottom: 22px;
+  }
+
+  .marksheet-header h2 {
+    font-size: 27px;
+    font-weight: 900;
+    color: #263f80;
+    margin: 0;
+    letter-spacing: 1px;
+  }
+
+  .marksheet-header h4 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 9px;
+    color: #263f80;
+  }
+
+  .marksheet-header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .marksheet-label {
+    background: #263f80;
+    color: #fff;
+    display: inline-block;
+    padding: 6px 24px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 12px;
+    border-radius: 3px;
+  }
+
+  .student-info {
+    width: 100%;
+    margin-bottom: 25px;
+  }
+
+  .student-info td {
+    padding: 8px 5px;
+    border-bottom: 1px dashed #d2d2d2;
+    font-size: 14px;
+    vertical-align: top;
+  }
+
+  .student-info .info-label {
+    width: 36%;
+    font-weight: 700;
+    color: #47536b;
+  }
+
+  .student-info .info-value {
+    font-weight: 800;
+    color: #17233c;
+  }
+
+  .marksheet-section-title {
+    background: #263f80;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: 800;
+    margin-bottom: 0;
+    font-size: 16px;
+  }
+
+  .marksheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+  }
+
+  .marksheet-table th {
+    background: #263f80;
+    color: #fff;
+    border: 1px solid #263f80;
+    padding: 10px 5px;
+    font-size: 12px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .marksheet-table td {
+    border: 1px solid #667085;
+    padding: 10px 6px;
+    font-size: 13px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .marksheet-table tbody tr:nth-child(even) {
+    background: #f5f7fc;
+  }
+
+  .marksheet-table .subject-name {
+    text-align: left;
+    font-weight: 800;
+    min-width: 145px;
+  }
+
+  .marksheet-table .grand-total td {
+    background: #edf3ff;
+    color: #172f68;
+    font-weight: 900;
+    border-top: 2px solid #263f80;
+  }
+
+  .marksheet-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 2px solid #263f80;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 18px;
+  }
+
+  .summary-item {
+    text-align: center;
+    padding: 16px 7px;
+    border-right: 1px solid #cbd1df;
+    background: #f8faff;
+  }
+
+  .summary-item:last-child {
+    border-right: 0;
+  }
+
+  .summary-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #596579;
+    text-transform: uppercase;
+  }
+
+  .summary-value {
+    font-size: 22px;
+    font-weight: 900;
+    color: #263f80;
+    margin-top: 4px;
+  }
+
+  .marksheet-remarks {
+    margin-top: 20px;
+    padding: 13px;
+    background: #f6f8fc;
+    border-left: 4px solid #263f80;
+    font-size: 14px;
+  }
+
+  .marksheet-actions {
+    max-width: 1000px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .marksheet-download {
+    background: #198754;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 7px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .marksheet-download:hover {
+    background: #146c43;
+    color: white;
+  }
+
+  .marksheet-search {
+    background: #263f80;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 7px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .marksheet-search:hover {
+    background: #172b60;
+    color: white;
+  }
+
+  .marksheet-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 12px;
+    border-top: 1px solid #d7dce6;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  @media(max-width: 650px) {
+    .marksheet-page {
+      padding: 110px 5px 30px;
+    }
+
+    .marksheet {
+      padding: 12px 8px;
+    }
+
+    .marksheet-header h2 {
+      font-size: 21px;
+    }
+
+    .marksheet-header h4 {
+      font-size: 15px;
+    }
+
+    .student-info td {
+      font-size: 12px;
+      padding: 7px 3px;
+    }
+
+    .student-info .info-label {
+      width: 42%;
+    }
+
+    .marksheet-table {
+      min-width: 650px;
+    }
+
+    .marksheet-table td,
+    .marksheet-table th {
+      padding: 8px 5px;
+      font-size: 11px;
+    }
+
+    .marksheet-summary {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-item:nth-child(2) {
+      border-right: 0;
+    }
+
+    .summary-item:nth-child(1),
+    .summary-item:nth-child(2) {
+      border-bottom: 1px solid #cbd1df;
+    }
+
+    .summary-value {
+      font-size: 19px;
+    }
+  }
+
+  @media print {
+    .marksheet-page {
+      background: white;
+      padding: 0;
+    }
+
+    .marksheet {
+      box-shadow: none;
+      border: 2px solid #263f80;
+    }
+
+    .marksheet-actions,
+    .site-header,
+    .site-footer {
+      display: none !important;
+    }
+  }
+</style>
+
+<div class="marksheet-page">
+
+  <% @results.each do |result| %>
+
+    <% subjects = result.exam_result_subjects %>
+
+    <% theory_total = subjects.sum { |s| s.theory_obtained_marks.to_d } %>
+    <% practical_total = subjects.sum { |s| s.practical_obtained_marks.to_d } %>
+    <% pass_total = subjects.sum { |s| s.pass_marks.to_d } %>
+
+    <div class="marksheet">
+
+      <div class="marksheet-header">
+
+        <h2>A ONE GS CENTER</h2>
+
+        <h4>STUDENT EXAMINATION RESULT</h4>
+
+        <p>Your Preparation. Our Guidance. Your Success.</p>
+
+        <div class="marksheet-label">
+          OFFICIAL MARKSHEET
+        </div>
+
+      </div>
+
+      <h6 class="marksheet-section-title">
+        STUDENT DETAILS / विद्यार्थी विवरण
+      </h6>
+
+      <table class="student-info">
+
+        <tr>
+          <td class="info-label">विद्यार्थी का नाम (Student's Name)</td>
+          <td class="info-value"><%= result.student_name %></td>
+        </tr>
+
+        <tr>
+          <td class="info-label">पिता का नाम (Father's Name)</td>
+          <td class="info-value"><%= result.father_name.presence || "-" %></td>
+        </tr>
+
+        <tr>
+          <td class="info-label">माता का नाम (Mother's Name)</td>
+          <td class="info-value"><%= result.mother_name.presence || "-" %></td>
+        </tr>
+
+        <tr>
+          <td class="info-label">रोल नंबर (Roll Number)</td>
+          <td class="info-value"><%= result.roll_number %></td>
+        </tr>
+
+        <tr>
+          <td class="info-label">परीक्षा (Examination)</td>
+          <td class="info-value"><%= result.exam_name %></td>
+        </tr>
+
+        <tr>
+          <td class="info-label">परीक्षा वर्ष (Exam Year)</td>
+          <td class="info-value"><%= result.exam_year %></td>
+        </tr>
+
+      </table>
+
+      <h6 class="marksheet-section-title">
+        SUBJECT-WISE MARKS / विषयवार अंक
+      </h6>
+
+      <div class="table-responsive">
+
+        <table class="marksheet-table">
+
+          <thead>
+            <tr>
+              <th>क्र.</th>
+              <th>विषय का नाम<br>(Subject Name)</th>
+              <th>पूर्णांक<br>(Full Marks)</th>
+              <th>उत्तीर्णांक<br>(Pass Marks)</th>
+              <th>लिखित<br>(Theory)</th>
+              <th>प्रायोगिक<br>(Practical)</th>
+              <th>कुल प्राप्तांक<br>(Total)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <% subjects.each_with_index do |subject, index| %>
+
+              <tr>
+                <td><%= index + 1 %></td>
+
+                <td class="subject-name">
+                  <%= subject.subject_name %>
+                </td>
+
+                <td>
+                  <%= number_with_precision(subject.full_marks, precision: 2, strip_insignificant_zeros: true) %>
+                </td>
+
+                <td>
+                  <%= number_with_precision(subject.pass_marks, precision: 2, strip_insignificant_zeros: true) %>
+                </td>
+
+                <td>
+                  <%= number_with_precision(subject.theory_obtained_marks, precision: 2, strip_insignificant_zeros: true) %>
+                </td>
+
+                <td>
+                  <% if subject.practical_full_marks.to_d.positive? %>
+                    <%= number_with_precision(subject.practical_obtained_marks, precision: 2, strip_insignificant_zeros: true) %>
+                  <% else %>
+                    —
+                  <% end %>
+                </td>
+
+                <td>
+                  <strong>
+                    <%= number_with_precision(subject.obtained_marks, precision: 2, strip_insignificant_zeros: true) %>
+                  </strong>
+                </td>
+              </tr>
+
+            <% end %>
+
+            <tr class="grand-total">
+
+              <td colspan="2">
+                कुल योग (GRAND TOTAL)
+              </td>
+
+              <td>
+                <%= number_with_precision(result.total_marks, precision: 2, strip_insignificant_zeros: true) %>
+              </td>
+
+              <td>
+                <%= number_with_precision(pass_total, precision: 2, strip_insignificant_zeros: true) %>
+              </td>
+
+              <td>
+                <%= number_with_precision(theory_total, precision: 2, strip_insignificant_zeros: true) %>
+              </td>
+
+              <td>
+                <%= number_with_precision(practical_total, precision: 2, strip_insignificant_zeros: true) %>
+              </td>
+
+              <td>
+                <%= number_with_precision(result.obtained_marks, precision: 2, strip_insignificant_zeros: true) %>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="marksheet-summary">
+
+        <div class="summary-item">
+          <div class="summary-label">Total Marks</div>
+          <div class="summary-value">
+            <%= number_with_precision(result.obtained_marks, precision: 2, strip_insignificant_zeros: true) %>
+            /
+            <%= number_with_precision(result.total_marks, precision: 2, strip_insignificant_zeros: true) %>
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <div class="summary-label">Percentage</div>
+          <div class="summary-value">
+            <%= result.percentage %>%
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <div class="summary-label">Grade</div>
+          <div class="summary-value">
+            <%= result.grade.presence || "-" %>
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <div class="summary-label">Rank</div>
+          <div class="summary-value">
+            <%= result.rank.presence || "-" %>
+          </div>
+        </div>
+
+      </div>
+
+      <% if result.remarks.present? %>
+        <div class="marksheet-remarks">
+          <strong>Remarks / टिप्पणी:</strong>
+          <%= result.remarks %>
+        </div>
+      <% end %>
+
+      <div class="marksheet-footer">
+        A ONE GS CENTER | Student Result Portal
+        <br>
+        This result is published by A ONE GS CENTER.
+      </div>
+
+    </div>
+
+    <div class="marksheet-actions">
+
+      <% if result.marksheet_file.attached? %>
+
+        <%= link_to download_result_path(result),
+            class: "marksheet-download" do %>
+          <i class="bi bi-download"></i>
+          Download Original Marksheet
+        <% end %>
+
+      <% end %>
+
+      <%= link_to public_results_path,
+          class: "marksheet-search" do %>
+        <i class="bi bi-search"></i>
+        Search Another Result
+      <% end %>
+
+    </div>
+
+  <% end %>
+
+</div>

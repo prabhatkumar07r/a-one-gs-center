@@ -1,0 +1,285 @@
+<%= form_with model: @result,
+    url: (@result.persisted? ? admin_result_path(@result) : admin_results_path) do |f| %>
+
+  <% if @result.errors.any? %>
+    <div class="alert alert-danger">
+      <strong>Please correct these errors:</strong>
+      <ul>
+        <% @result.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5>Student Information</h5>
+    </div>
+
+    <div class="card-body row">
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :roll_number, "Roll Number" %>
+        <%= f.text_field :roll_number, class: "form-control", required: true %>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :student_name, "Student Name" %>
+        <%= f.text_field :student_name, class: "form-control", required: true %>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :father_name, "Father Name" %>
+        <%= f.text_field :father_name, class: "form-control" %>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :mother_name, "Mother Name" %>
+        <%= f.text_field :mother_name, class: "form-control" %>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5>Examination Information</h5>
+    </div>
+
+    <div class="card-body row">
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :exam_name, "Exam Name" %>
+        <%= f.text_field :exam_name, class: "form-control", required: true %>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :exam_year, "Exam Year" %>
+        <%= f.text_field :exam_year, class: "form-control", required: true %>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :exam_date, "Exam Date" %>
+        <%= f.date_field :exam_date, class: "form-control" %>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :school_name, "Center Name" %>
+        <%= f.text_field :school_name, class: "form-control" %>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :rank, "Rank" %>
+        <%= f.text_field :rank, class: "form-control" %>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :grade, "Grade" %>
+        <%= f.text_field :grade, class: "form-control" %>
+      </div>
+
+    </div>
+  </div>
+
+  
+
+<div class="card mb-4" data-controller="result-subjects">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5>Subject-wise Marks</h5>
+
+    <button type="button"
+            class="btn btn-success btn-sm"
+            data-action="click->result-subjects#add">
+      + Add Subject
+    </button>
+  </div>
+
+  <div class="card-body">
+    <div data-result-subjects-target="container">
+
+      <%= f.fields_for :exam_result_subjects do |subject| %>
+        <div class="subject-fields border rounded p-3 mb-3">
+          <div class="row">
+
+            <div class="col-md-12 mb-3">
+              <%= subject.label :subject_name, "Subject Name" %>
+              <%= subject.text_field :subject_name, class: "form-control" %>
+            </div>
+
+            <div class="col-12 mb-2">
+              <strong>Theory Marks</strong>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :theory_full_marks, "Theory Full Marks" %>
+              <%= subject.number_field :theory_full_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :theory_pass_marks, "Theory Pass Marks" %>
+              <%= subject.number_field :theory_pass_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :theory_obtained_marks, "Theory Obtained Marks" %>
+              <%= subject.number_field :theory_obtained_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-12 mb-2">
+              <strong>Practical Marks</strong>
+              <small class="text-muted">(No practical? Keep all three fields 0.)</small>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :practical_full_marks, "Practical Full Marks" %>
+              <%= subject.number_field :practical_full_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :practical_pass_marks, "Practical Pass Marks" %>
+              <%= subject.number_field :practical_pass_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :practical_obtained_marks, "Practical Obtained Marks" %>
+              <%= subject.number_field :practical_obtained_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <%= subject.hidden_field :position %>
+            <%= subject.hidden_field :_destroy, value: "0" %>
+
+            <div class="col-12 text-end">
+              <button type="button"
+                      class="btn btn-outline-danger btn-sm"
+                      data-action="click->result-subjects#remove">
+                Remove Subject
+              </button>
+            </div>
+
+          </div>
+        </div>
+      <% end %>
+
+    </div>
+
+    <template data-result-subjects-target="template">
+      <%= f.fields_for :exam_result_subjects,
+                       ExamResultSubject.new,
+                       child_index: "NEW_RECORD" do |subject| %>
+
+        <div class="subject-fields border rounded p-3 mb-3">
+          <div class="row">
+
+            <div class="col-md-12 mb-3">
+              <%= subject.label :subject_name, "Subject Name" %>
+              <%= subject.text_field :subject_name, class: "form-control" %>
+            </div>
+
+            <div class="col-12 mb-2">
+              <strong>Theory Marks</strong>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :theory_full_marks, "Theory Full Marks" %>
+              <%= subject.number_field :theory_full_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :theory_pass_marks, "Theory Pass Marks" %>
+              <%= subject.number_field :theory_pass_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :theory_obtained_marks, "Theory Obtained Marks" %>
+              <%= subject.number_field :theory_obtained_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-12 mb-2">
+              <strong>Practical Marks</strong>
+              <small class="text-muted">(No practical? Keep all three fields 0.)</small>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :practical_full_marks, "Practical Full Marks" %>
+              <%= subject.number_field :practical_full_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :practical_pass_marks, "Practical Pass Marks" %>
+              <%= subject.number_field :practical_pass_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <%= subject.label :practical_obtained_marks, "Practical Obtained Marks" %>
+              <%= subject.number_field :practical_obtained_marks, class: "form-control", min: 0, step: 0.01 %>
+            </div>
+
+            <%= subject.hidden_field :position %>
+            <%= subject.hidden_field :_destroy, value: "0" %>
+
+            <div class="col-12 text-end">
+              <button type="button"
+                      class="btn btn-outline-danger btn-sm"
+                      data-action="click->result-subjects#remove">
+                Remove Subject
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      <% end %>
+    </template>
+  </div>
+</div>
+
+  <!-- ORIGINAL MARKSHEET UPLOAD -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5>Original Marksheet Upload</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mb-3">
+        <%= f.label :marksheet_file, "Upload Original Marksheet (JPG, PNG or PDF)" %>
+
+        <%= f.file_field :marksheet_file,
+            class: "form-control",
+            accept: ".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" %>
+
+        <small class="text-muted">
+          Upload original marksheet in JPG, PNG or PDF format.
+        </small>
+      </div>
+
+      <% if @result.marksheet_file.attached? %>
+        <div class="alert alert-success">
+          <strong>Current Marksheet:</strong>
+          <%= @result.marksheet_file.filename %>
+          <br>
+          Upload a new file only if you want to replace the existing marksheet.
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+
+      <div class="mb-3">
+        <%= f.label :remarks, "Remarks" %>
+        <%= f.text_area :remarks, class: "form-control", rows: 3 %>
+      </div>
+
+      <%= f.submit "Save Result", class: "btn btn-primary" %>
+
+      <%= link_to "Cancel", admin_results_path,
+                  class: "btn btn-secondary" %>
+
+    </div>
+  </div>
+
+<% end %>
