@@ -12,13 +12,10 @@ class Admin::ResultsController < AdminController
   def show
   end
 
-  def new
-    @result = ExamResult.new
-
-    3.times do
-      @result.exam_result_subjects.build
-    end
-  end
+def new
+  @result = ExamResult.new
+  @result.exam_result_subjects.build
+end
 
   def create
     @result = ExamResult.new(result_params)
@@ -31,13 +28,8 @@ class Admin::ResultsController < AdminController
     end
   end
 
-  def edit
-    if @result.exam_result_subjects.empty?
-      3.times do
-        @result.exam_result_subjects.build
-      end
-    end
-  end
+ def edit
+end
 
   def update
     if @result.update(result_params)

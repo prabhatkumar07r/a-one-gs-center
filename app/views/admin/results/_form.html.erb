@@ -1,3 +1,4 @@
+
 <%= form_with model: @result,
     url: (@result.persisted? ? admin_result_path(@result) : admin_results_path) do |f| %>
 
@@ -12,13 +13,13 @@
     </div>
   <% end %>
 
+  <!-- STUDENT INFORMATION -->
   <div class="card mb-4">
     <div class="card-header">
       <h5>Student Information</h5>
     </div>
 
     <div class="card-body row">
-
       <div class="col-md-6 mb-3">
         <%= f.label :roll_number, "Roll Number" %>
         <%= f.text_field :roll_number, class: "form-control", required: true %>
@@ -38,17 +39,16 @@
         <%= f.label :mother_name, "Mother Name" %>
         <%= f.text_field :mother_name, class: "form-control" %>
       </div>
-
     </div>
   </div>
 
+  <!-- EXAMINATION INFORMATION -->
   <div class="card mb-4">
     <div class="card-header">
       <h5>Examination Information</h5>
     </div>
 
     <div class="card-body row">
-
       <div class="col-md-6 mb-3">
         <%= f.label :exam_name, "Exam Name" %>
         <%= f.text_field :exam_name, class: "form-control", required: true %>
@@ -78,161 +78,275 @@
         <%= f.label :grade, "Grade" %>
         <%= f.text_field :grade, class: "form-control" %>
       </div>
-
     </div>
   </div>
 
-  
+  <!-- SUBJECT-WISE MARKS -->
+  <div class="card mb-4" data-controller="result-subjects">
 
-<div class="card mb-4" data-controller="result-subjects">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <h5>Subject-wise Marks</h5>
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <h5 class="mb-0">Subject-wise Marks</h5>
 
-    <button type="button"
-            class="btn btn-success btn-sm"
-            data-action="click->result-subjects#add">
-      + Add Subject
-    </button>
-  </div>
-
-  <div class="card-body">
-    <div data-result-subjects-target="container">
-
-      <%= f.fields_for :exam_result_subjects do |subject| %>
-        <div class="subject-fields border rounded p-3 mb-3">
-          <div class="row">
-
-            <div class="col-md-12 mb-3">
-              <%= subject.label :subject_name, "Subject Name" %>
-              <%= subject.text_field :subject_name, class: "form-control" %>
-            </div>
-
-            <div class="col-12 mb-2">
-              <strong>Theory Marks</strong>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :theory_full_marks, "Theory Full Marks" %>
-              <%= subject.number_field :theory_full_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :theory_pass_marks, "Theory Pass Marks" %>
-              <%= subject.number_field :theory_pass_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :theory_obtained_marks, "Theory Obtained Marks" %>
-              <%= subject.number_field :theory_obtained_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-12 mb-2">
-              <strong>Practical Marks</strong>
-              <small class="text-muted">(No practical? Keep all three fields 0.)</small>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :practical_full_marks, "Practical Full Marks" %>
-              <%= subject.number_field :practical_full_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :practical_pass_marks, "Practical Pass Marks" %>
-              <%= subject.number_field :practical_pass_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :practical_obtained_marks, "Practical Obtained Marks" %>
-              <%= subject.number_field :practical_obtained_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <%= subject.hidden_field :position %>
-            <%= subject.hidden_field :_destroy, value: "0" %>
-
-            <div class="col-12 text-end">
-              <button type="button"
-                      class="btn btn-outline-danger btn-sm"
-                      data-action="click->result-subjects#remove">
-                Remove Subject
-              </button>
-            </div>
-
-          </div>
-        </div>
-      <% end %>
-
+      <%= f.submit "Finish & Save Result",
+          class: "btn btn-primary btn-sm" %>
     </div>
 
-    <template data-result-subjects-target="template">
-      <%= f.fields_for :exam_result_subjects,
-                       ExamResultSubject.new,
-                       child_index: "NEW_RECORD" do |subject| %>
+    <div class="card-body">
 
-        <div class="subject-fields border rounded p-3 mb-3">
-          <div class="row">
+      <div data-result-subjects-target="container">
 
-            <div class="col-md-12 mb-3">
-              <%= subject.label :subject_name, "Subject Name" %>
-              <%= subject.text_field :subject_name, class: "form-control" %>
+        <!-- EXISTING SUBJECTS -->
+        <%= f.fields_for :exam_result_subjects do |subject| %>
+
+          <div class="subject-fields border rounded p-3 mb-3">
+
+            <div class="row">
+
+              <div class="col-md-12 mb-3">
+                <%= subject.label :subject_name, "Subject Name" %>
+
+                <%= subject.select :subject_name,
+                    options_for_select([
+                      ["Hindi", "Hindi"],
+                      ["English", "English"],
+                      ["Geography", "Geography"],
+                      ["History", "History"],
+                      ["Political Science", "Political Science"],
+                      ["Economics", "Economics"],
+                      ["Home Science", "Home Science"]
+                    ], subject.object.subject_name),
+                    { include_blank: "Select Subject" },
+                    {
+                      class: "form-select",
+                      required: true,
+                      data: {
+                        result_subjects_target: "subjectSelect",
+                        action: "change->result-subjects#subjectChanged"
+                      }
+                    } %>
+              </div>
+
+              <!-- THEORY -->
+              <div class="col-12 mb-2">
+                <strong>Theory Marks</strong>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :theory_full_marks, "Theory Full Marks" %>
+                <%= subject.number_field :theory_full_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    readonly: true %>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :theory_pass_marks, "Theory Pass Marks" %>
+                <%= subject.number_field :theory_pass_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    readonly: true %>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :theory_obtained_marks, "Theory Obtained Marks" %>
+                <%= subject.number_field :theory_obtained_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    required: true %>
+              </div>
+
+              <!-- PRACTICAL -->
+              <div class="col-12 mb-2">
+                <strong>Practical Marks</strong>
+                <small class="text-muted">
+                  (Geography and Home Science only)
+                </small>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :practical_full_marks, "Practical Full Marks" %>
+                <%= subject.number_field :practical_full_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    readonly: true %>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :practical_pass_marks, "Practical Pass Marks" %>
+                <%= subject.number_field :practical_pass_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    readonly: true %>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :practical_obtained_marks, "Practical Obtained Marks" %>
+                <%= subject.number_field :practical_obtained_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01 %>
+              </div>
+
+              <%= subject.hidden_field :position %>
+              <%= subject.hidden_field :_destroy, value: "0" %>
+
+              <div class="col-12 text-end">
+
+                <button type="button"
+                        class="btn btn-success btn-sm me-2"
+                        data-action="click->result-subjects#next">
+                  Save Subject & Next
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline-danger btn-sm"
+                        data-action="click->result-subjects#remove">
+                  Remove Subject
+                </button>
+
+              </div>
+
             </div>
-
-            <div class="col-12 mb-2">
-              <strong>Theory Marks</strong>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :theory_full_marks, "Theory Full Marks" %>
-              <%= subject.number_field :theory_full_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :theory_pass_marks, "Theory Pass Marks" %>
-              <%= subject.number_field :theory_pass_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :theory_obtained_marks, "Theory Obtained Marks" %>
-              <%= subject.number_field :theory_obtained_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-12 mb-2">
-              <strong>Practical Marks</strong>
-              <small class="text-muted">(No practical? Keep all three fields 0.)</small>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :practical_full_marks, "Practical Full Marks" %>
-              <%= subject.number_field :practical_full_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :practical_pass_marks, "Practical Pass Marks" %>
-              <%= subject.number_field :practical_pass_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <%= subject.label :practical_obtained_marks, "Practical Obtained Marks" %>
-              <%= subject.number_field :practical_obtained_marks, class: "form-control", min: 0, step: 0.01 %>
-            </div>
-
-            <%= subject.hidden_field :position %>
-            <%= subject.hidden_field :_destroy, value: "0" %>
-
-            <div class="col-12 text-end">
-              <button type="button"
-                      class="btn btn-outline-danger btn-sm"
-                      data-action="click->result-subjects#remove">
-                Remove Subject
-              </button>
-            </div>
-
           </div>
-        </div>
 
-      <% end %>
-    </template>
+        <% end %>
+
+      </div>
+
+      <!-- NEW SUBJECT TEMPLATE -->
+      <template data-result-subjects-target="template">
+
+        <%= f.fields_for :exam_result_subjects,
+            ExamResultSubject.new,
+            child_index: "NEW_RECORD" do |subject| %>
+
+          <div class="subject-fields border rounded p-3 mb-3">
+
+            <div class="row">
+
+              <div class="col-md-12 mb-3">
+                <%= subject.label :subject_name, "Subject Name" %>
+
+                <%= subject.select :subject_name,
+                    options_for_select([
+                      ["Hindi", "Hindi"],
+                      ["English", "English"],
+                      ["Geography", "Geography"],
+                      ["History", "History"],
+                      ["Political Science", "Political Science"],
+                      ["Economics", "Economics"],
+                      ["Home Science", "Home Science"]
+                    ]),
+                    { include_blank: "Select Subject" },
+                    {
+                      class: "form-select",
+                      required: true,
+                      data: {
+                        result_subjects_target: "subjectSelect",
+                        action: "change->result-subjects#subjectChanged"
+                      }
+                    } %>
+              </div>
+
+              <!-- THEORY -->
+              <div class="col-12 mb-2">
+                <strong>Theory Marks</strong>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :theory_full_marks, "Theory Full Marks" %>
+                <%= subject.number_field :theory_full_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    readonly: true %>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :theory_pass_marks, "Theory Pass Marks" %>
+                <%= subject.number_field :theory_pass_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    readonly: true %>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :theory_obtained_marks, "Theory Obtained Marks" %>
+                <%= subject.number_field :theory_obtained_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    required: true %>
+              </div>
+
+              <!-- PRACTICAL -->
+              <div class="col-12 mb-2">
+                <strong>Practical Marks</strong>
+                <small class="text-muted">
+                  (Geography and Home Science only)
+                </small>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :practical_full_marks, "Practical Full Marks" %>
+                <%= subject.number_field :practical_full_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    readonly: true %>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :practical_pass_marks, "Practical Pass Marks" %>
+                <%= subject.number_field :practical_pass_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01,
+                    readonly: true %>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <%= subject.label :practical_obtained_marks, "Practical Obtained Marks" %>
+                <%= subject.number_field :practical_obtained_marks,
+                    class: "form-control",
+                    min: 0,
+                    step: 0.01 %>
+              </div>
+
+              <%= subject.hidden_field :position %>
+              <%= subject.hidden_field :_destroy, value: "0" %>
+
+              <div class="col-12 text-end">
+
+                <button type="button"
+                        class="btn btn-success btn-sm me-2"
+                        data-action="click->result-subjects#next">
+                  Save Subject & Next
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline-danger btn-sm"
+                        data-action="click->result-subjects#remove">
+                  Remove Subject
+                </button>
+
+              </div>
+
+            </div>
+          </div>
+
+        <% end %>
+
+      </template>
+
+    </div>
   </div>
-</div>
 
   <!-- ORIGINAL MARKSHEET UPLOAD -->
   <div class="card mb-4">
@@ -266,6 +380,7 @@
     </div>
   </div>
 
+  <!-- REMARKS AND CANCEL -->
   <div class="card mb-4">
     <div class="card-body">
 
@@ -274,12 +389,265 @@
         <%= f.text_area :remarks, class: "form-control", rows: 3 %>
       </div>
 
-      <%= f.submit "Save Result", class: "btn btn-primary" %>
-
       <%= link_to "Cancel", admin_results_path,
-                  class: "btn btn-secondary" %>
+          class: "btn btn-secondary" %>
 
     </div>
   </div>
 
 <% end %>
+
+<script>
+(function () {
+  function initResultSubjects() {
+    const container = document.querySelector(
+      '[data-result-subjects-target="container"]'
+    );
+
+    const template = document.querySelector(
+      '[data-result-subjects-target="template"]'
+    );
+
+    if (!container || !template || container.dataset.initialized === "true") {
+      return;
+    }
+
+    container.dataset.initialized = "true";
+
+    function activeItems() {
+      return Array.from(container.querySelectorAll(":scope > .subject-fields"))
+        .filter(item => {
+          const destroy = item.querySelector('input[name$="[_destroy]"]');
+          return destroy?.value !== "1";
+        });
+    }
+
+    function field(item, name) {
+      return item.querySelector(`input[name$="[${name}]"]`);
+    }
+
+    function setField(item, name, value) {
+      const input = field(item, name);
+      if (input) {
+        input.value = value;
+        input.readOnly = true;
+      }
+    }
+
+    function togglePractical(item, visible) {
+      const full = field(item, "practical_full_marks");
+      if (!full) return;
+
+      const firstColumn = full.closest(".col-md-4");
+      if (!firstColumn) return;
+
+      const heading = firstColumn.previousElementSibling;
+      if (heading) heading.hidden = !visible;
+
+      [
+        firstColumn,
+        firstColumn.nextElementSibling,
+        firstColumn.nextElementSibling?.nextElementSibling
+      ].forEach(column => {
+        if (column) column.hidden = !visible;
+      });
+    }
+
+    function applyRules(item, subject, reset = false) {
+      const practical = ["Geography", "Home Science"].includes(subject);
+
+      setField(item, "theory_full_marks", practical ? 70 : 100);
+      setField(item, "theory_pass_marks", practical ? 22 : 30);
+      setField(item, "practical_full_marks", practical ? 30 : 0);
+      setField(item, "practical_pass_marks", practical ? 12 : 0);
+
+      const practicalObtained = field(item, "practical_obtained_marks");
+
+      if (practicalObtained) {
+  if (practical) {
+    practicalObtained.value = reset ? "" : practicalObtained.value;
+  } else {
+    practicalObtained.value = "0";
+  }
+
+  practicalObtained.readOnly = !practical;
+  practicalObtained.required = practical;
+}
+
+      if (reset) {
+        const theory = field(item, "theory_obtained_marks");
+        if (theory) theory.value = "";
+      }
+
+      togglePractical(item, practical);
+    }
+
+    function refresh() {
+      const items = activeItems();
+
+      const selected = items.map(item =>
+        item.querySelector('select[name$="[subject_name]"]')?.value
+      ).filter(Boolean);
+
+      items.forEach(item => {
+        const select = item.querySelector('select[name$="[subject_name]"]');
+        if (!select) return;
+
+        Array.from(select.options).forEach(option => {
+          if (!option.value) return;
+
+          option.disabled =
+            selected.includes(option.value) &&
+            select.value !== option.value;
+        });
+      });
+    }
+
+    function show(item) {
+      activeItems().forEach(row => {
+        row.hidden = row !== item;
+      });
+    }
+
+    function updatePositions() {
+      activeItems().forEach((item, index) => {
+        const position = field(item, "position");
+        if (position) position.value = index + 1;
+      });
+    }
+
+    function addSubject() {
+      if (activeItems().length >= 7) {
+        alert("Maximum 7 subjects allowed.");
+        return;
+      }
+
+      const id = Date.now().toString() +
+  Math.floor(Math.random() * 100000).toString();
+
+      const html = template.innerHTML.replace(/NEW_RECORD/g, id);
+      container.insertAdjacentHTML("beforeend", html);
+
+      const items = activeItems();
+      const item = items[items.length - 1];
+
+      if (item) {
+        show(item);
+        updatePositions();
+      }
+
+      refresh();
+    }
+
+    container.addEventListener("change", function (event) {
+      if (!event.target.matches('select[name$="[subject_name]"]')) return;
+
+      const item = event.target.closest(".subject-fields");
+      if (!item || !event.target.value) return;
+
+      applyRules(item, event.target.value, true);
+      refresh();
+    });
+
+    container.addEventListener("click", function (event) {
+      const nextButton = event.target.closest(
+        '[data-action*="result-subjects#next"]'
+      );
+
+      const removeButton = event.target.closest(
+        '[data-action*="result-subjects#remove"]'
+      );
+
+      if (nextButton) {
+        event.preventDefault();
+
+        const item = nextButton.closest(".subject-fields");
+        const select = item.querySelector('select[name$="[subject_name]"]');
+        const theory = field(item, "theory_obtained_marks");
+
+        if (!select?.value) {
+          alert("Please select a subject first.");
+          select?.focus();
+          return;
+        }
+
+        if (!theory?.value.trim()) {
+          alert("Please enter Theory Obtained Marks.");
+          theory?.focus();
+          return;
+        }
+
+        if (["Geography", "Home Science"].includes(select.value)) {
+          const practical = field(item, "practical_obtained_marks");
+
+          if (!practical?.value.trim()) {
+            alert("Please enter Practical Obtained Marks.");
+            practical?.focus();
+            return;
+          }
+        }
+
+        const items = activeItems();
+        const index = items.indexOf(item);
+
+        updatePositions();
+
+        if (items[index + 1]) {
+          show(items[index + 1]);
+        } else {
+          addSubject();
+        }
+
+        return;
+      }
+
+      if (removeButton) {
+        event.preventDefault();
+
+        const item = removeButton.closest(".subject-fields");
+        const id = field(item, "id");
+
+        if (id?.value) {
+          const destroy = item.querySelector('input[name$="[_destroy]"]');
+          if (destroy) destroy.value = "1";
+          item.hidden = true;
+        } else {
+          item.remove();
+        }
+
+        const remaining = activeItems();
+
+        if (remaining.length) {
+          show(remaining[0]);
+        } else {
+          addSubject();
+        }
+
+        refresh();
+        updatePositions();
+      }
+    });
+
+    const items = activeItems();
+
+    items.forEach(item => {
+      const select = item.querySelector('select[name$="[subject_name]"]');
+      if (select?.value) {
+        applyRules(item, select.value, false);
+      }
+    });
+
+    if (items.length) {
+      show(items[0]);
+    } else {
+      addSubject();
+    }
+
+    refresh();
+    updatePositions();
+  }
+
+  document.addEventListener("turbo:load", initResultSubjects);
+  document.addEventListener("DOMContentLoaded", initResultSubjects);
+})();
+</script>
