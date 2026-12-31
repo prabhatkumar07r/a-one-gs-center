@@ -146,13 +146,18 @@ resources :banners do
     patch :toggle_status
   end
 end
- # RESULT MANAGEMENT
-  resources :results do
-    member do
-      patch :publish
-      patch :unpublish
-    end
+# RESULT MANAGEMENT
+resources :results do
+  member do
+    patch :publish
+    patch :unpublish
   end
+
+  collection do
+    patch :bulk_publish
+    patch :bulk_unpublish
+  end
+end
 
     resources :support_requests,
               only: [:index, :show, :update] do

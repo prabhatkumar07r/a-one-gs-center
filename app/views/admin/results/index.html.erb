@@ -46,6 +46,77 @@
     </div>
 
   </div>
+  <div class="card shadow-sm mb-4">
+
+  <div class="card-header">
+    <h5 class="mb-0">Exam-wise Bulk Result Publishing</h5>
+  </div>
+
+  <div class="card-body">
+
+    <% @results.group_by { |r| [r.exam_name, r.exam_year] }.each do |(exam_name, exam_year), results| %>
+
+      <div class="border rounded p-3 mb-3">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+          <div>
+            <h6 class="mb-1">
+              <%= exam_name %> - <%= exam_year %>
+            </h6>
+
+            <small class="text-muted">
+              Total: <%= results.count %> |
+              Published: <%= results.count(&:published?) %> |
+              Unpublished: <%= results.count { |r| !r.published? } %>
+            </small>
+          </div>
+
+          <div class="d-flex gap-2">
+
+            <% if results.any? { |r| !r.published? } %>
+              <%= button_to "Publish All",
+                  bulk_publish_admin_results_path,
+                  method: :patch,
+                  params: {
+                    exam_name: exam_name,
+                    exam_year: exam_year
+                  },
+                  class: "btn btn-success btn-sm",
+                  form: {
+                    data: {
+                      turbo_confirm: "Are you sure you want to publish ALL results for #{exam_name} - #{exam_year}?"
+                    }
+                  } %>
+            <% end %>
+
+            <% if results.any?(&:published?) %>
+              <%= button_to "Unpublish All",
+                  bulk_unpublish_admin_results_path,
+                  method: :patch,
+                  params: {
+                    exam_name: exam_name,
+                    exam_year: exam_year
+                  },
+                  class: "btn btn-warning btn-sm",
+                  form: {
+                    data: {
+                      turbo_confirm: "Are you sure you want to unpublish ALL results for #{exam_name} - #{exam_year}?"
+                    }
+                  } %>
+            <% end %>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>
 
   <div class="card shadow-sm">
 

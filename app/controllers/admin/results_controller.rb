@@ -69,6 +69,62 @@ class Admin::ResultsController < AdminController
                 notice: "Result unpublished successfully."
   end
 
+    def bulk_publish
+    results = ExamResult.where(
+      exam_name: params[:exam_name],
+      exam_year: params[:exam_year]
+    )
+
+    if results.empty?
+      redirect_to admin_results_path,
+                  alert: "No results found for selected exam."
+      return
+    end
+
+    count = results.count
+
+    ExamResult.transaction do
+      results.find_each do |result|
+        result.publish!
+      end
+    end
+
+    redirect_to admin_results_path,
+                notice: "#{count} student results published successfully."
+
+  rescue ActiveRecord::RecordInvalid => e
+    redirect_to admin_results_path,
+                alert: "Bulk publish failed: #{e.record.errors.full_messages.to_sentence}"
+  end
+
+  def bulk_unpublish
+    results = ExamResult.where(
+      exam_name: params[:exam_name],
+      exam_year: params[:exam_year]
+    )
+
+    if results.empty?
+      redirect_to admin_results_path,
+                  alert: "No results found for selected exam."
+      return
+    end
+
+    count = results.count
+
+    ExamResult.transaction do
+      results.find_each do |result|
+        result.unpublish!
+      end
+    end
+
+    redirect_to admin_results_path,
+                notice: "#{count} student results unpublished successfully."
+
+  rescue ActiveRecord::RecordInvalid => e
+    redirect_to admin_results_path,
+                alert: "Bulk unpublish failed: #{e.record.errors.full_messages.to_sentence}"
+  end
+
   private
 
   def set_result
