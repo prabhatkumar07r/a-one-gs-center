@@ -113,6 +113,8 @@
                       ["History", "History"],
                       ["Political Science", "Political Science"],
                       ["Economics", "Economics"],
+                      ["Psychology", "Psychology"],
+                      ["Philosophy", "Philosophy"],
                       ["Home Science", "Home Science"]
                     ], subject.object.subject_name),
                     { include_blank: "Select Subject" },
@@ -240,6 +242,8 @@
                       ["History", "History"],
                       ["Political Science", "Political Science"],
                       ["Economics", "Economics"],
+                      ["Psychology", "Psychology"],
+                      ["Philosophy", "Philosophy"],
                       ["Home Science", "Home Science"]
                     ]),
                     { include_blank: "Select Subject" },
@@ -517,8 +521,8 @@
     }
 
     function addSubject() {
-      if (activeItems().length >= 7) {
-        alert("Maximum 7 subjects allowed.");
+      if (activeItems().length >= 9) {
+        alert("Maximum 9 subjects allowed.");
         return;
       }
 
